@@ -1,0 +1,25 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.keeper.notes
+productName: Keeper
+files:
+  - filter:
+      - '**/*'
+      - '!dist/**'
+      - '!node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+electronVersion: 28.3.3
